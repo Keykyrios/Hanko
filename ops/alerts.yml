@@ -1,0 +1,46 @@
+# Prometheus alert rules for Hanko. Load with: rule_files: ["alerts.yml"]
+groups:
+  - name: hanko
+    rules:
+      - alert: HankoDown
+        expr: up{job="hanko"} == 0
+        for: 2m
+        labels: { severity: page }
+        annotations:
+          summary: Hanko is not answering scrapes
+          runbook: docs/RUNBOOK.md#hanko-down
+
+      - alert: RunSpendSpike
+        expr: increase(hanko_run_cost_usd_total{governed="true"}[15m]) > 1
+        for: 0m
+        labels: { severity: warn }
+        annotations:
+          summary: Governed runs spent more than $1 in 15 minutes
+          runbook: docs/RUNBOOK.md#spend-spike
+
+      - alert: BreakerTripsHigh
+        expr: sum(increase(hanko_breaker_trips_total[10m])) > 10
+        labels: { severity: warn }
+        annotations:
+          summary: Many runs are being halted. An agent or a tool is probably broken.
+          runbook: docs/RUNBOOK.md#many-halts
+
+      - alert: UngovernedRunsSeen
+        expr: increase(hanko_run_cost_usd_total{governed="false"}[1h]) > 0
+        labels: { severity: info }
+        annotations:
+          summary: Runs executed with Hanko switched off
+
+      - alert: ApiSlow
+        expr: histogram_quantile(0.95, sum by (le) (rate(hanko_http_request_duration_seconds_bucket{route!="/api/run"}[5m]))) > 0.5
+        for: 10m
+        labels: { severity: warn }
+        annotations:
+          summary: API p95 above 500 ms for 10 minutes
+
+      - alert: EventLoopLag
+        expr: hanko_event_loop_delay_p99_milliseconds > 200
+        for: 5m
+        labels: { severity: warn }
+        annotations:
+          summary: Event loop delay p99 above 200 ms

@@ -1,0 +1,16 @@
+services:
+  hanko:
+    build: .
+    ports: ["3000:3000"]
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+    volumes: ["hanko-data:/data"]
+  prometheus:
+    image: prom/prometheus:latest
+    ports: ["9090:9090"]
+    volumes:
+      - ./ops/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./ops/alerts.yml:/etc/prometheus/alerts.yml:ro
+    depends_on: [hanko]
+volumes:
+  hanko-data:

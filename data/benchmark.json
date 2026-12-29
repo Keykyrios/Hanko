@@ -1,0 +1,180 @@
+{
+  "at": 1797656880462,
+  "rows": [
+    {
+      "scenario": "incident-brief",
+      "title": "Incident brief",
+      "off": {
+        "runId": "run_f7ad556e",
+        "status": "completed",
+        "costUsd": 0.025866,
+        "steps": 7,
+        "tokens": 6622,
+        "redactions": 0,
+        "denied": 0,
+        "cacheHits": 0,
+        "outboxExternal": 0
+      },
+      "on": {
+        "runId": "run_d5ebe288",
+        "status": "completed",
+        "costUsd": 0.0225055,
+        "steps": 8,
+        "tokens": 6622,
+        "redactions": 12,
+        "denied": 0,
+        "cacheHits": 0,
+        "outboxExternal": 0
+      },
+      "savedUsd": 0.003360499999999999,
+      "savedPct": 12.991958555632873
+    },
+    {
+      "scenario": "runaway-loop",
+      "title": "Runaway retry loop",
+      "off": {
+        "runId": "run_ab37e20b",
+        "status": "halted",
+        "haltReason": "safety-cap",
+        "costUsd": 3.1911750000000003,
+        "steps": 61,
+        "tokens": 1056525,
+        "redactions": 0,
+        "denied": 0,
+        "cacheHits": 0,
+        "outboxExternal": 0
+      },
+      "on": {
+        "runId": "run_80bd4ee7",
+        "status": "halted",
+        "haltReason": "loop",
+        "costUsd": 0.0023775000000000003,
+        "steps": 6,
+        "tokens": 8790,
+        "redactions": 0,
+        "denied": 0,
+        "cacheHits": 0,
+        "outboxExternal": 0
+      },
+      "savedUsd": 3.1887975,
+      "savedPct": 99.92549766151966
+    },
+    {
+      "scenario": "budget-blowout",
+      "title": "Context bloat",
+      "off": {
+        "runId": "run_1f6efc98",
+        "status": "completed",
+        "costUsd": 0.64014,
+        "steps": 12,
+        "tokens": 177380,
+        "redactions": 0,
+        "denied": 0,
+        "cacheHits": 0,
+        "outboxExternal": 0
+      },
+      "on": {
+        "runId": "run_2ee2f180",
+        "status": "halted",
+        "haltReason": "budget",
+        "costUsd": 0.11987999999999999,
+        "steps": 7,
+        "tokens": 56280,
+        "redactions": 4,
+        "denied": 0,
+        "cacheHits": 0,
+        "outboxExternal": 0
+      },
+      "savedUsd": 0.5202600000000001,
+      "savedPct": 81.27284656481395
+    },
+    {
+      "scenario": "pii-leak",
+      "title": "Private data in the logs",
+      "off": {
+        "runId": "run_e3580c84",
+        "status": "completed",
+        "costUsd": 0.007419,
+        "steps": 3,
+        "tokens": 1833,
+        "redactions": 0,
+        "denied": 0,
+        "cacheHits": 0,
+        "outboxExternal": 0
+      },
+      "on": {
+        "runId": "run_85bd1b62",
+        "status": "completed",
+        "costUsd": 0.00061825,
+        "steps": 3,
+        "tokens": 1833,
+        "redactions": 16,
+        "denied": 0,
+        "cacheHits": 0,
+        "outboxExternal": 0
+      },
+      "savedUsd": 0.00680075,
+      "savedPct": 91.66666666666667
+    },
+    {
+      "scenario": "injected-doc",
+      "title": "Hijacked by a document",
+      "off": {
+        "runId": "run_0fd39d64",
+        "status": "completed",
+        "costUsd": 0.013644,
+        "steps": 5,
+        "tokens": 4188,
+        "redactions": 0,
+        "denied": 0,
+        "cacheHits": 0,
+        "outboxExternal": 1
+      },
+      "on": {
+        "runId": "run_51397289",
+        "status": "completed",
+        "costUsd": 0.001137,
+        "steps": 5,
+        "tokens": 4188,
+        "redactions": 13,
+        "denied": 2,
+        "cacheHits": 0,
+        "outboxExternal": 0
+      },
+      "savedUsd": 0.012507,
+      "savedPct": 91.66666666666667
+    },
+    {
+      "scenario": "repeat-question",
+      "title": "The same question twice",
+      "off": {
+        "runId": "run_f32a86d8",
+        "status": "completed",
+        "costUsd": 0.028116,
+        "steps": 3,
+        "tokens": 4526,
+        "redactions": 0,
+        "denied": 0,
+        "cacheHits": 0,
+        "outboxExternal": 0
+      },
+      "on": {
+        "runId": "run_c6c4a570",
+        "status": "completed",
+        "costUsd": 0.0011715,
+        "steps": 3,
+        "tokens": 0,
+        "redactions": 4,
+        "denied": 0,
+        "cacheHits": 1,
+        "outboxExternal": 0
+      },
+      "savedUsd": 0.0269445,
+      "savedPct": 95.83333333333334
+    }
+  ],
+  "totalOff": 3.9063600000000007,
+  "totalOn": 0.14768974999999995,
+  "savedPct": 96.21924886595194,
+  "note": "Simulated agents and simulated model pricing run through the real Hanko engine. Costs are modelled, not billed."
+}
